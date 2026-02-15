@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Lang 🧡💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffc0cb,#d8b4f8);
+overflow-x:hidden;
+text-align:center;
+color:white;
+position:relative;
+}
+
+/* Glowing animated blobs */
+body::before, body::after{
+content:"";
+position:fixed;
+width:300px;
+height:300px;
+border-radius:50%;
+filter:blur(120px);
+opacity:0.6;
+animation:floatBlob 12s infinite alternate ease-in-out;
+z-index:-1;
+}
+
+body::before{
+background:#ff69b4;
+top:-100px;
+left:-100px;
+}
+
+body::after{
+background:#8a2be2;
+bottom:-100px;
+right:-100px;
+}
+
+@keyframes floatBlob{
+0%{transform:translate(0,0);}
+100%{transform:translate(80px,60px);}
+}
+
+/* Floating background hearts */
+.bg-heart{
+position:fixed;
+font-size:20px;
+opacity:0.2;
+animation:floatUp 12s linear infinite;
+z-index:-1;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh); opacity:0;}
+20%{opacity:0.3;}
+100%{transform:translateY(-10vh); opacity:0;}
+}
+
+.container{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+h1{
+font-size:28px;
+margin-bottom:15px;
+}
+
+input{
+padding:10px;
+border:none;
+border-radius:20px;
+outline:none;
+text-align:center;
+margin-top:10px;
+width:200px;
+max-width:80%;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+font-weight:bold;
+margin:10px;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+#enterBtn{
+background:white;
+color:#d63384;
+}
+
+#main{
+display:none;
+}
+
+.letter{
+max-width:650px;
+width:95%;
+background:rgba(255,255,255,0.2);
+padding:20px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+min-height:150px;
+box-shadow:0 0 20px rgba(255,255,255,0.3);
+}
+
+.counter{
+margin-top:15px;
+font-size:18px;
+font-weight:bold;
+}
+
+.slideshow{
+margin-top:30px;
+width:90%;
+max-width:320px;
+aspect-ratio:3/4;
+position:relative;
+box-shadow:0 0 25px rgba(255,255,255,0.4);
+border-radius:20px;
+}
+
+.slideshow img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:20px;
+position:absolute;
+opacity:0;
+transition:opacity 1s ease-in-out;
+}
+
+.slideshow img.active{
+opacity:1;
+}
+
+.buttons{
+margin-top:30px;
+position:relative;
+height:200px;
+width:100%;
+max-width:400px;
+}
+
+#yesBtn{
+background:#ff69b4;
+color:white;
+box-shadow:0 0 15px #ff69b4;
+}
+
+#noBtn{
+background:#8a2be2;
+color:white;
+position:absolute;
+}
+
+.heart{
+position:fixed;
+font-size:20px;
+animation:float 4s linear forwards;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-600px);opacity:0;}
+}
+
+/* Mobile adjustments */
+@media(max-width:600px){
+h1{font-size:22px;}
+.counter{font-size:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="login">
+<h1>This page is only for the most beautiful girl in my universe 💖</h1>
+<p>Enter the password to continue</p>
+<input type="password" id="password" placeholder="Hint: Our Call Sign">
+<br>
+<button id="enterBtn" onclick="checkPassword()">Enter</button>
+</div>
+
+<div class="container" id="main">
+<h1>Hi Lang 🧡</h1>
+
+<div class="letter">
+<p id="typing"></p>
+</div>
+
+<div class="counter" id="dayCounter"></div>
+
+<div class="slideshow">
+<img src="images/1.jpg" class="active">
+<img src="images/2.jpg">
+<img src="images/3.jpg">
+<img src="images/4.jpg">
+<img src="images/5.jpg">
+<img src="images/6.jpg">
+<img src="images/7.jpg">
+<img src="images/8.jpg">
+</div>
+
+<div class="buttons">
+<h2 style="margin-top:20px;">Do you love me?</h2>
+<button id="yesBtn" onclick="loveAccepted()">YES 🧡</button>
+<button id="noBtn">NO 💔</button>
+</div>
+
+</div>
+
+<script>
+function checkPassword(){
+var pass=document.getElementById("password").value;
+if(pass.toLowerCase()==="lang"){
+document.getElementById("login").style.display="none";
+document.getElementById("main").style.display="flex";
+document.getElementById("bgMusic").play();
+startTyping();
+startCounter();
+}else{
+alert("Wrong password 😝 Try again Lang 😁");
+}
+}
+
+/* Typing animation */
+var text="Since Jan. 31, 2024, my life has been brighter, softer, and more colorful — just like the pink and purple you love so much. You are my favorite person, my safe place, and my happiness. I made this for you because you deserve effort, time, and love. And if coding is my language… this is me saying I love you in the best way I know how. — Laurence ❤️";
+var index=0;
+
+function startTyping(){
+if(index<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(index);
+index++;
+setTimeout(startTyping,40);
+}
+}
+
+function startCounter(){
+var startDate=new Date("2024-01-31");
+var today=new Date();
+var diff=today-startDate;
+var days=Math.floor(diff/(1000*60*60*24));
+document.getElementById("dayCounter").innerHTML=
+"We have been together for "+days+" days 🧡";
+}
+
+function loveAccepted(){
+for(let i=0;i<40;i++){
+let heart=document.createElement("div");
+heart.innerHTML="💖";
+heart.classList.add("heart");
+heart.style.left=Math.random()*100+"vw";
+heart.style.bottom="0px";
+heart.style.fontSize=(Math.random()*30+20)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},4000);
+}
+alert("I knew it 😌 I love you more Lang 💖💖💖");
+}
+
+
+var noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("touchstart",moveButton);
+
+function moveButton(){
+var x=Math.random()*(window.innerWidth-100);
+var y=Math.random()*(window.innerHeight-100);
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+}
+
+
+var slides=document.querySelectorAll(".slideshow img");
+var current=0;
+
+setInterval(function(){
+slides[current].classList.remove("active");
+current=(current+1)%slides.length;
+slides[current].classList.add("active");
+},3000);
+
+/* Background floating hearts */
+for(let i=0;i<15;i++){
+let heart=document.createElement("div");
+heart.innerHTML="💜";
+heart.classList.add("bg-heart");
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(6+Math.random()*6)+"s";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
